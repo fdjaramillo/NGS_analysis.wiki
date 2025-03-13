@@ -9,12 +9,12 @@
 ## 1. Gene level RNA-seq analysis <a name="Gene-level-RNA-seq-analysis"></a><br>
 
 **Differential expression analysis between brain and liver using the EdgeR.**
-<img src="https://github.com/fdjaramillo/NGS_analysis/blob/main/plots/heatmap.brain_X_liver.png" width=50% height=50%>
+<img src="https://github.com/fdjaramillo/NGS_analysis/blob/main/plots/heatmap.brain_X_liver.png" width=70% height=70%>
 
 **Gene ontology enrichment analysis (for biological processes) of the two sets of DEGs using the command line wrapper of GOstats R package.**
 
 Brain vs Liver:
-<img src="https://github.com/fdjaramillo/NGS_analysis/blob/main/plots/over_brain_X_liver.png" width=50% height=50%>
+<img src="https://github.com/fdjaramillo/NGS_analysis/blob/main/plots/over_brain_X_liver.png" width=70% height=70%>
 
 Liver vs Brain:
 ![](https://github.com/fdjaramillo/NGS_analysis/blob/main/plots/over_liver_X_brain.png)
