@@ -1,14 +1,14 @@
 
 ## Table of Contents
-**[1. Differential expression analysis](#Differential-expression-analysis-between-brain-and-liver-using-EdgeR)**<br>
-**[2. Gene ontology enrichment](#Gene-ontology-enrichment-analysis-of-the-two-sets-of-DEGs-using-GOstats)**<br>
-**[3. Differential splicing analysis](#Differential-splicing-analysis-using-SUPPA-between-brain-and-liver)**<br>
-**[4. Analysis of H3K4me3 peaks](#Analysis-of-H3K4me3-peaks-using-bedtools-intersect)**<br>
-**[5. Examples of differentially expressed genes with H3K4me3 peaks](#Examples-of-differentially-expressed-genes-with-H3K4me3-peaks)**<br>
+**[1. Differential expression analysis](#Differential-expression-analysis)**<br>
+**[2. Gene Ontology term enrichment](#Gene-Ontology-term-enrichment)**<br>
+**[3. Differential splicing analysis](#Differential-splicing-analysis)**<br>
+**[4. Analysis of H3K4me3 peaks](#Analysis-of-H3K4me3-peaks)**<br>
+**[5. Examples of differentially expressed genes](#Examples-of-differentially-expressed-genes)**<br>
 **[6. Examples of alternative first exon](#Examples-of-alternative-first-exon)**<br>
 
 
-## 1. Differential expression analysis between brain and liver using EdgeR <a name="Differential-expression-analysis-between-brain-and-liver-using-EdgeR"></a><br>
+## 1. Differential expression analysis between brain and liver using EdgeR <a name="Differential-expression-analysis"></a><br>
 
 In this analysis, coefficient 3 was used in the design matrix because it corresponds to the comparison of Liver vs. Brain. Brain is the reference level, thus, a positive logFC indicates higher expression in Liver, while a negative logFC indicates higher expression in Brain.
 
@@ -18,7 +18,7 @@ A total of 225 genes were found differentially expressed with an adjusted p-valu
 
 
 
-## 2. Gene ontology enrichment analysis (for biological processes) of the two sets of DEGs using GOstats <a name="Gene-ontology-enrichment-analysis-of-the-two-sets-of-DEGs-using-GOstats"></a><br>
+## 2. Gene ontology enrichment analysis (for biological processes) of the two sets of DEGs using GOstats <a name="Gene-Ontology-term-enrichment"></a><br>
 
 **Brain-Specific Gene Expression**
 
@@ -38,7 +38,7 @@ For the gene set overexpressed in Liver, 119 GO terms were enriched. REVIGO visu
 Key categories include lipid metabolism, peptide secretion, and response to external stimuli. The transport and localization of lipids, such as phospholipid efflux and vitamin transport, are crucial for hepatic function, as the liver plays a central role in lipid metabolism and systemic lipid homeostasis. The metabolic processes, including fatty acid metabolism and organic acid biosynthesis, reflect the liver’s role in energy storage, detoxification, and synthesis of essential biomolecules. Additionally, the enrichment of peptide secretion and response to peptide hormone pathways suggests the liver’s endocrine functions, particularly in regulating glucose homeostasis through insulin and glucagon signaling. The presence of negative regulation of cytokine production and immune response processes indicates the liver's involvement in immune modulation and inflammation control, essential for maintaining metabolic balance.
 
 
-## 3. Differential splicing analysis using SUPPA between brain and liver <a name="Differential-splicing-analysis-using-SUPPA-between-brain-and-liver"></a><br>
+## 3. Differential splicing analysis using SUPPA between brain and liver <a name="Differential-splicing-analysis"></a><br>
 
 Splicing events evaluated include:
 
@@ -67,7 +67,7 @@ A p-value threshold of 0.05 was applied uniformly across event types. Heatmaps f
 
 
 
-## 4. Analysis of H3K4me3 peaks using bedtools intersect <a name="Analysis-of-H3K4me3-peaks-using-bedtools-intersect"></a><br>
+## 4. Analysis of H3K4me3 peaks using bedtools intersect <a name="Analysis-of-H3K4me3-peaks"></a><br>
 
 Peaks were classified as follows (and visualized using a bar plot):
 
@@ -79,7 +79,7 @@ Peaks were classified as follows (and visualized using a bar plot):
 
 
 
-## 5. Examples of differentially expressed genes with H3K4me3 peaks <a name="Examples-of-differentially-expressed-genes-with-H3K4me3-peaks"></a><br>
+## 5. Examples of differentially expressed genes with H3K4me3 peaks <a name="Examples-of-differentially-expressed-genes"></a><br>
 
 A BED file was generated containing 200 bp upstream and downstream of each gene’s Transcription Start Site (TSS). This BED file was created to capture promoter regions where regulatory elements—like H3K4me3 peaks—are usually found (highlighted with blue in the images). Finally, DEGs were extracted and overlapped with the three sets of H3K4me3 peaks to correlate gene expression changes with chromatin state and chromatin accessibility. 
 
