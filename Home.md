@@ -40,14 +40,16 @@ Key categories include lipid metabolism, peptide secretion, and response to exte
 
 ## 3. Differential splicing analysis using SUPPA between brain and liver <a name="Differential-splicing-analysis"></a><br>
 
-Splicing events evaluated include:
+The table below summarizes the splicing events analyzed, including the absolute ΔPSI thresholds applied and the number of significant results obtained:
 
-- Skipping exon (SE): dPSI threshold = 0.5
-- Intron retention (RI): dPSI threshold = 0.3
-- Mutually exclusive exons (MX): dPSI threshold = 0.3
-- Alternative first exon (AF): dPSI threshold = 0.7
+| Splicing event | \|∆PSI\| threshold | p-value threshold | results (n) |
+| --- | --- | --- | --- |
+| Skipping exon (SE) | > 0.5 | < 0.05 | 11 |
+| Intron retention (RI) | > 0.3 | < 0.05 | 5 |
+| Mutually exclusive exons (MX) | > 0.3 | < 0.05 | 7 |
+| Alternative first exon (AF) | > 0.7 | < 0.05 | 3 |
 
-A uniform p-value threshold of 0.05 was applied across all event types. Heatmaps for the top differential splicing events were generated as follows:
+Heatmaps were generated to visualize the top differential splicing events.
 
 **Skipping exon**
 
