@@ -1,14 +1,14 @@
 
 ## Table of Contents
-**[1. Gene level RNA-seq analysis](#Gene-level-RNA-seq-analysis)**<br>
-**[2. Isoform level RNA-seq analysis](#Isoform-level-RNA-seq-analysis)**<br>
-**[3. ChIP-seq analysis](#ChIP-seq-analysis)**<br>
-**[4. Visualization](#Visualization)**<br>
+**[1. Differential expression analysis](#Differential-expression-analysis-between-brain-and-liver-using-EdgeR)**<br>
+**[2. Gene ontology enrichment](#Gene-ontology-enrichment-analysis-of-the-two-sets-of-DEGs-using-GOstats)**<br>
+**[3. Differential splicing analysis](#Differential-splicing-analysis-using-SUPPA-between-brain-and-liver)**<br>
+**[4. Analysis of H3K4me3 peaks](#Analysis-of-H3K4me3-peaks-using-bedtools-intersect)**<br>
+**[5. Examples of differentially expressed genes with H3K4me3 peaks](#Examples-of-differentially-expressed-genes-with-H3K4me3-peaks)**<br>
+**[6. Examples of alternative first exon](#Examples-of-alternative-first-exon)**<br>
 
 
-## 1. Gene level RNA-seq analysis <a name="Gene-level-RNA-seq-analysis"></a><br>
-
-**Differential expression analysis between brain and liver using EdgeR.**
+## 1. Differential expression analysis between brain and liver using EdgeR <a name="Differential-expression-analysis-between-brain-and-liver-using-EdgeR"></a><br>
 
 In this analysis, coefficient 3 was used in the design matrix because it corresponds to the comparison of Liver vs. Brain. Brain is the reference level, thus, a positive logFC indicates higher expression in Liver, while a negative logFC indicates higher expression in Brain.
 
@@ -17,19 +17,28 @@ A total of 225 genes were found differentially expressed with an adjusted p-valu
 <img src="https://github.com/fdjaramillo/NGS_analysis/blob/main/plots/heatmap.brain_X_liver.png" width=80% height=80%>
 
 
-**Gene ontology enrichment analysis (for biological processes) of the two sets of DEGs using GOstats.**
+
+## 2. Gene ontology enrichment analysis (for biological processes) of the two sets of DEGs using GOstats <a name="Gene-ontology-enrichment-analysis-of-the-two-sets-of-DEGs-using-GOstats"></a><br>
+
+**Brain-Specific Gene Expression**
 
 For the gene set overexpressed in Brain, 132 GO terms were enriched. Results were visualized with REVIGO:
 
 <img src="https://github.com/fdjaramillo/NGS_analysis/blob/main/plots/over_brain_X_liver.png" width=80% height=80%>
 
+Enriched terms include dominant categories related to developmental processes, neurogenesis, and regulation of gene expression. The enrichment of nucleic acid metabolism and DNA-templated transcription regulation suggests a high demand for gene expression control, essential for neuronal function and plasticity. The cell motility and neuron migration terms highlight key processes in brain development, as neurons must migrate to their correct locations during embryogenesis and synaptic remodeling. Additionally, the presence of multicellular organism development, cell fate commitment, and neurogenesis-related terms such as glial cell fate specification and spinal cord patterning, reinforces the brain’s dynamic structural and functional plasticity. The inclusion of epithelial cell differentiation and neural precursor cell proliferation suggests ongoing processes in maintaining neural stem cell populations and facilitating brain repair. The enrichment of dendrite self-avoidance and sensory organ morphogenesis reflects the complexity of neuronal circuit formation and sensory processing.
+
+
+**Liver-Specific Gene Expression**
+
 For the gene set overexpressed in Liver, 119 GO terms were enriched. REVIGO visualization is shown below:
 
 <img src="https://github.com/fdjaramillo/NGS_analysis/blob/main/plots/over_liver_X_brain.png" width=80% height=80%>
 
-## 2. Isoform level RNA-seq analysis <a name="Isoform-level-RNA-seq-analysis"></a><br>
+Key categories include lipid metabolism, peptide secretion, and response to external stimuli. The transport and localization of lipids, such as phospholipid efflux and vitamin transport, are crucial for hepatic function, as the liver plays a central role in lipid metabolism and systemic lipid homeostasis. The metabolic processes, including fatty acid metabolism and organic acid biosynthesis, reflect the liver’s role in energy storage, detoxification, and synthesis of essential biomolecules. Additionally, the enrichment of peptide secretion and response to peptide hormone pathways suggests the liver’s endocrine functions, particularly in regulating glucose homeostasis through insulin and glucagon signaling. The presence of negative regulation of cytokine production and immune response processes indicates the liver's involvement in immune modulation and inflammation control, essential for maintaining metabolic balance.
 
-**Differential splicing analysis using SUPPA between brain and liver.**
+
+## 3. Differential splicing analysis using SUPPA between brain and liver <a name="Differential-splicing-analysis-using-SUPPA-between-brain-and-liver"></a><br>
 
 Splicing events evaluated include:
 
@@ -57,9 +66,8 @@ A p-value threshold of 0.05 was applied uniformly across event types. Heatmaps f
 <img src="https://github.com/fdjaramillo/NGS_analysis/blob/main/plots/output_heatmap_Brain-Liver_top_AF_events.png" width=80% height=80%>
 
 
-## 3. ChIP-seq analysis <a name="ChIP-seq-analysis"></a><br>
 
-**Analysis of H3K4me3 peaks using bedtools intersect.**
+## 4. Analysis of H3K4me3 peaks using bedtools intersect <a name="Analysis-of-H3K4me3-peaks-using-bedtools-intersect"></a><br>
 
 Peaks were classified as follows (and visualized using a bar plot):
 
@@ -69,9 +77,9 @@ Peaks were classified as follows (and visualized using a bar plot):
 
 <img src="https://github.com/fdjaramillo/NGS_analysis/blob/main/plots/barplot_peaks.png" width=50% height=50%>
 
-## 4. Visualization <a name="Visualization"></a><br>
 
-**Create a BED file of 200bp up/downstream TSS of genes and overlap DEGs (step 1) with the 3 sets of H3K4me3 peaks classified in the previous step (4). Show three examples in the UCSC genome browser, including RNA-seq, ChIP-seq and ATAC-seq tracks. Ideally, one example of each peak set (shared peak, peak exclusively called in brain and peak exclusively called in liver).**
+
+## 5. Examples of differentially expressed genes with H3K4me3 peaks <a name="Examples-of-differentially-expressed-genes-with-H3K4me3-peaks"></a><br>
 
 A BED file was generated containing 200 bp upstream and downstream of each gene’s Transcription Start Site (TSS). This BED file was created to capture promoter regions where regulatory elements—like H3K4me3 peaks—are usually found (highlighted with blue in the images). Finally, DEGs were extracted and overlapped with the three sets of H3K4me3 peaks to correlate gene expression changes with chromatin state and chromatin accessibility. 
 
@@ -79,7 +87,7 @@ UCSC Genome Browser extracts of 3 genes are shown below as examples:
 
 **Gene TSS overexpressed in brain with brain-specific peaks**
 
-<img src="https://github.com/fdjaramillo/NGS_analysis/blob/main/plots/examples_DEGs/olig3.png">
+<img src="https://github.com/fdjaramillo/NGS_analysis/blob/main/plots/examples_DEGs/scg5.png">
 
 Scg5 TSS exhibits brain differential expression. The brain-specific H3K4me3 peak at the TSS marks an active promoter, which correlates with a higher chromatin accessibility explained by ATAC-seq peaks. This is consistent with the higher RNA-seq signal in the brain, confirming transcriptional activation. In contrast, the liver shows weak chromatin accessibility and transcriptional activity at this locus, despite the presence of H3K4me3, suggesting that additional tissue-specific transcription factors or enhancers contribute to Scg5 activation exclusively in the brain.
 
@@ -98,15 +106,17 @@ The Spp2 TSS shows liver-specific ATAC-seq peak at the TSS, indicating open chro
 
 
 
+## 6. Examples of alternative first exon <a name="Examples-of-alternative-first-exon"></a><br>
 
+**Fam214b gene**
+
+<img src="https://github.com/fdjaramillo/NGS_analysis/blob/main/plots/examples_splicing/fam214b.png">
 
 The Fam214b gene exhibits alternative first exon usage, as evidenced by RNA-seq data showing distinct transcription start sites (TSS) in liver and brain. ATAC-seq tracks confirm open chromatin regions at these TSS, while ChIP-seq data indicate differential histone modifications, reinforcing the tissue-specific regulation of transcription initiation.
 
+**Hmbs gene**
 
-
+<img src="https://github.com/fdjaramillo/NGS_analysis/blob/main/plots/examples_splicing/hmbs.png">
 
 The Hmbs locus shows RNA-seq data revealing distinct transcription start sites. This differential exon usage is accompanied by variations in chromatin accessibility, showing strong peaks at the respective promoter regions in a tissue-specific manner. ChIP-seq data indicate distinct histone modification patterns, reinforcing the presence of tissue-specific regulatory mechanisms governing Hmbs expression.
-
-
-
 
